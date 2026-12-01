@@ -1,2 +1,3 @@
-public class Topping extends Tacos{
+public class Topping {
+
 }

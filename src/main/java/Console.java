@@ -1,5 +1,3 @@
-
-
 import java.math.BigDecimal;
 import java.util.Scanner;
 
@@ -11,7 +9,7 @@ public class Console {
 
     public static String promptForString(String prompt) {
         System.out.print(prompt);
-        return scanner.nextLine();
+        return scanner.nextLine().trim();
     }
 
     public static int promptForInt(String prompt) {
@@ -35,6 +33,18 @@ public class Console {
         return value;
     }
 
+    public static boolean promptForBoolean(String prompt){
+        while (true) {
+            String input = promptForString(prompt + "(y/n): ").toLowerCase();
+            if (input.equals("y") || input.equals("yes")){
+                return true;
+            }
+            if (input.equals("n") || input.equals("no")) {
+                return false;
+            }
+            System.out.println("Please enter y or n.");
+        }
+    }
     static {
         scanner = new Scanner(System.in);
     }

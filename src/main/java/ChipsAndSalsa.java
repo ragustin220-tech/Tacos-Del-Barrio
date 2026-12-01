@@ -1,2 +1,2 @@
-public class ChipsAndSalsa extends OrderItem{
+public class ChipsAndSalsa extends OrderItem {
 }

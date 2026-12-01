@@ -1,2 +1,3 @@
-public class OrderItem {
+public abstract class OrderItem {
+
 }

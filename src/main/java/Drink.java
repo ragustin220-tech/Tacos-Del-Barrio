@@ -1,2 +1,3 @@
-public class Drink extends OrderItem{
+public class Drink extends OrderItem {
+
 }
