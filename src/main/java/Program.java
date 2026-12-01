@@ -62,9 +62,10 @@ public class Program {
     public static void testOrder(){
         System.out.println("--- Order ---");
 
-        Order emptyorder = new Order();
-        Order order = new Order();
+        Order emptyOrder = new Order();
         System.out.println("Empty order" + emptyOrder.isValidOrder());
+
+        Order order = new Order();
 
         Taco taco = new Taco("single", "corn");
         taco.addTopping(new Topping("carne asada", "meat",false));
@@ -73,7 +74,7 @@ public class Program {
         order.addItem(new ChipsAndSalsa("salsa roja"));
 
         System.out.println("Order valid" + order.isValidOrder());
-        System.out.println(emptyOrder.getOrderDetails());
-        System.out.println("Order date:" + emptyOrder.getOrderDate());
+        System.out.println(order.getOrderDetails());
+        System.out.println("Order date:" + order.getOrderDate());
     }
 }
