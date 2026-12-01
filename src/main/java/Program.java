@@ -6,6 +6,7 @@ public class Program {
         testDrink();
         testTopping();
         testTaco();
+        testOrder();
 
     }
     public static void testChipsAndSalsa(){
@@ -54,8 +55,25 @@ public class Program {
         single.addSauce("salsa roja");
         System.out.println(single.getSummary());
 
-        
+
         OrderItem item = burrito;
         System.out.println("As OrderItem: " + item.getPrice());
+    }
+    public static void testOrder(){
+        System.out.println("--- Order ---");
+
+        Order emptyorder = new Order();
+        Order order = new Order();
+        System.out.println("Empty order" + emptyOrder.isValidOrder());
+
+        Taco taco = new Taco("single", "corn");
+        taco.addTopping(new Topping("carne asada", "meat",false));
+        order.addItem(taco);
+        order.addItem(new Drink("medium", "horchata"));
+        order.addItem(new ChipsAndSalsa("salsa roja"));
+
+        System.out.println("Order valid" + order.isValidOrder());
+        System.out.println(emptyOrder.getOrderDetails());
+        System.out.println("Order date:" + emptyOrder.getOrderDate());
     }
 }
