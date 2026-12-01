@@ -43,5 +43,43 @@ public class Taco extends OrderItem{
         }
     }
     @Override
-    public 
+    public double getPrice(){
+        double total = getShellPrice();
+
+        for (Topping topping : toppings){
+            total = total + topping.getPrice(size);
+        }
+        return total;
+    }
+    @Override
+    public String getSummary(){
+        String price = String.format("%.2f", getPrice());
+
+        String titleLine = "Taco - " + size + ", " + shellType + " - $" + price; String toppingLine = "   Toppings: " + getToppingNames();
+        String sauceLine   = "   Sauces: " + String.join(", ", sauces);
+        String sideLine    = "   Sides: " + String.join(", ", sides);
+
+        String summary = titleLine + "\n" + toppingLine + "\n" + sauceLine + "\n" + sideLine + "\n";
+
+        if (coveredInSalsaAndQueso) {
+            summary = summary + "   Covered in salsa and queso\n";
+        }
+
+        return summary;
+    }
+
+    // Turns the toppings into text like: "carnitas, extra carnitas, cheddar"
+    private String getToppingNames() {
+        ArrayList<String> names = new ArrayList<>();
+
+        for (Topping topping : toppings) {
+            if (topping.isExtra()) {
+                names.add("extra " + topping.getName());
+            } else {
+                names.add(topping.getName());
+            }
+        }
+
+        return String.join(", ", names);
+    }
 }

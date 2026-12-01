@@ -5,6 +5,7 @@ public class Program {
         testChipsAndSalsa();
         testDrink();
         testTopping();
+        testTaco();
 
     }
     public static void testChipsAndSalsa(){
@@ -32,5 +33,29 @@ public class Program {
         System.out.println(new Topping("cheddar", "cheese",false).getPrice("3-taco"));
         System.out.println(new Topping("cotija", "cheese", true).getPrice("single"));
         System.out.println(new Topping("lettuce","regular",false).getPrice("burrito"));
+    }
+    public static void testTaco(){
+        System.out.println("--- Taco ---");
+
+        Taco burrito = new Taco("burrito", "flour");
+        burrito.addTopping(new Topping("carnitas","meat", false));
+        burrito.addTopping(new Topping("carnitas", "meat", true));
+        burrito.addTopping(new Topping("cheddar", "cheese", false));
+        burrito.addTopping(new Topping("lettuce", "regular", false));
+        burrito.addSauce("salsa verde");
+        burrito.addSide("crema");
+        burrito.setCoveredInSalsaAndQueso(true);
+        System.out.println(burrito.getSummary());
+
+
+        Taco single = new Taco("single", "corn");
+        single.addTopping(new Topping("carne asada", "meat", false));
+        single.addTopping(new Topping("cilantro", "regular", false));
+        single.addSauce("salsa roja");
+        System.out.println(single.getSummary());
+
+        
+        OrderItem item = burrito;
+        System.out.println("As OrderItem: " + item.getPrice());
     }
 }
