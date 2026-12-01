@@ -12,12 +12,12 @@ public class Console {
         return scanner.nextLine().trim();
     }
 
-    public static int promptForInt(String prompt) {
-        System.out.print(prompt);
-        int result = scanner.nextInt();
-        scanner.nextLine();
-        return result;
-    }
+//    public static int promptForInt(String prompt) {
+//        System.out.print(prompt);
+//        int result = scanner.nextInt();
+//        scanner.nextLine();
+//        return result;
+//    }
 
     public static double promptForDouble(String prompt) {
         System.out.print(prompt);
@@ -43,6 +43,17 @@ public class Console {
                 return false;
             }
             System.out.println("Please enter y or n.");
+        }
+    }
+    //Throws exception handling to catch any errors with input.
+    public static int promptForInt(String prompt){
+        while (true) {
+            String input = promptForString(prompt);
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println( "Please Enter a whole number.");
+            }
         }
     }
     static {
