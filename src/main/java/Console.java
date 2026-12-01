@@ -18,7 +18,6 @@ public class Console {
 //        scanner.nextLine();
 //        return result;
 //    }
-
     public static double promptForDouble(String prompt) {
         System.out.print(prompt);
         double value = scanner.nextDouble();
