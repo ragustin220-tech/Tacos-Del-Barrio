@@ -7,6 +7,7 @@ public class Program {
         testTopping();
         testTaco();
         testOrder();
+        testReceipt();
 
     }
     public static void testChipsAndSalsa(){
@@ -76,5 +77,17 @@ public class Program {
         System.out.println("Order valid" + order.isValidOrder());
         System.out.println(order.getOrderDetails());
         System.out.println("Order date:" + order.getOrderDate());
+    }
+    public static void testReceipt() {
+        System.out.println("--- Receipt ---");
+
+        Order order = new Order();
+        Taco taco = new Taco("burrito", "flour");
+        taco.addTopping(new Topping("al pastor", "meat", false));
+        order.addItem(taco);
+        order.addItem(new Drink("large", "horchata"));
+
+        ReceiptFileManager receiptManager = new ReceiptFileManager();
+        receiptManager.saveReceipt(order);
     }
 }
