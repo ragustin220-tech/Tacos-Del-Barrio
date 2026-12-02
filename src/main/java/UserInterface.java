@@ -1,9 +1,8 @@
 public class UserInterface {
-
     private Order currentOrder;
     private ReceiptFileManager receiptManager = new ReceiptFileManager();
 
-
+    // ===== Menu choices =====
     private String[] shells = {"corn", "flour", "hard shell", "bowl"};
     private String[] sizes = {"single", "3-taco", "burrito"};
     private String[] meats = {"carne asada", "al pastor", "carnitas", "pollo", "chorizo", "pescado"};
@@ -15,7 +14,6 @@ public class UserInterface {
     private String[] drinkSizes = {"small", "medium", "large"};
     private String[] drinkFlavors = {"horchata", "jamaica", "tamarindo", "coke", "sprite", "water"};
     private String[] salsaTypes = {"salsa verde", "salsa roja", "chipotle", "habanero"};
-
 
     // ===== Home screen =====
     public void display() {
@@ -41,9 +39,8 @@ public class UserInterface {
         currentOrder = new Order();
         displayOrderMenu();
     }
-
     /**
-    * Display the order screen
+     * Display the order screen
      */
     private void displayOrderMenu() {
         while (true) {
@@ -72,13 +69,13 @@ public class UserInterface {
             } else if (choice == 4) {
                 if (currentOrder.isValidOrder()) {
                     processCheckout();
-                    return;
+                    return;   // back to the home screen
                 }
                 System.out.println("Your order is empty. Add a taco, drink, or chips first.");
             } else if (choice == 0) {
                 currentOrder = null;
                 System.out.println("Order canceled.");
-                return;
+                return;       // back to the home screen
             } else {
                 System.out.println("Invalid choice, try again.");
             }
@@ -96,6 +93,7 @@ public class UserInterface {
         addToppings(taco, "meat", meats);
         addToppings(taco, "cheese", cheeses);
         addToppings(taco, "regular", regularToppings);
+
 
         while (true) {
             String sauce = chooseOptionOrDone("Select sauces:", sauces);
@@ -136,7 +134,6 @@ public class UserInterface {
         }
     }
 
-    // ===== Add Drink =====
     private void processAddDrink() {
         String size = chooseOption("Select drink size:", drinkSizes);
         String flavor = chooseOption("Select drink flavor:", drinkFlavors);
@@ -144,27 +141,71 @@ public class UserInterface {
         System.out.println("Drink added!");
     }
 
-
     private void processAddChipsAndSalsa() {
         String salsa = chooseOption("Select salsa type:", salsaTypes);
         currentOrder.addItem(new ChipsAndSalsa(salsa));
         System.out.println("Chips & Salsa added!");
     }
 
-
     private void processCheckout() {
+        System.out.println();
+        System.out.println("===== CHECKOUT =====");
+        System.out.println(currentOrder.getOrderDetails());
+        System.out.println();
+        System.out.println("1) Confirm");
+        System.out.println("0) Cancel");
 
+        while (true) {
+            int choice = Console.promptForInt("Enter your choice: ");
+            if (choice == 1) {
+                receiptManager.saveReceipt(currentOrder);
+                System.out.println("Thank you for your order!");
+                currentOrder = null;
+                return;
+            } else if (choice == 0) {
+                System.out.println("Order canceled.");
+                currentOrder = null;
+                return;
+            }
+            System.out.println("Invalid choice, enter 1 or 0.");
+        }
     }
 
 
-
     private String chooseOption(String title, String[] options) {
-      return null;
+        while (true) {
+            System.out.println();
+            System.out.println(title);
+            for (int i = 0; i < options.length; i++) {
+                System.out.println((i + 1) + ") " + options[i]);
+            }
+            int choice = Console.promptForInt("Enter your choice: ");
+
+            if (choice >= 1 && choice <= options.length) {
+                return options[choice - 1];
+            }
+            System.out.println("Invalid choice, try again.");
+        }
     }
 
 
     private String chooseOptionOrDone(String title, String[] options) {
-        return null;
+        while (true) {
+            System.out.println();
+            System.out.println(title);
+            for (int i = 0; i < options.length; i++) {
+                System.out.println((i + 1) + ") " + options[i]);
+            }
+            System.out.println("0) Done");
+            int choice = Console.promptForInt("Enter your choice: ");
 
+            if (choice == 0) {
+                return null;
+            }
+            if (choice >= 1 && choice <= options.length) {
+                return options[choice - 1];
+            }
+            System.out.println("Invalid choice, try again.");
+        }
     }
 }
