@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 public class ChipsAndSalsa extends OrderItem{
     private String salsaType;
 

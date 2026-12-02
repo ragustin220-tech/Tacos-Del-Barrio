@@ -1,10 +1,12 @@
+package com.pluralsight;
+
 public class Drink extends OrderItem {
 
     private String size;
     private String flavor;
 
     public Drink(String size, String flavor){
-        super("Drink");
+        super("com.pluralsight.Drink");
         this.size = size;
         this.flavor = flavor;
     }

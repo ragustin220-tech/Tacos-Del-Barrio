@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 public class Program {
     public static void main(String[] args) {
 
@@ -24,7 +26,7 @@ public class Program {
         System.out.println(chips.getName());
     }
     public static void testDrink(){
-        System.out.println("--- Drink ---");
+        System.out.println("--- com.pluralsight.Drink ---");
         Drink d1 = new Drink("small","horchata");
         Drink d2 = new Drink("Medium", "jamaica");
         Drink d3 = new Drink("Large", "Sandia");
@@ -35,7 +37,7 @@ public class Program {
         System.out.println(d1.getName());
     }
     public static void testTopping(){
-        System.out.println("--- Topping ---");
+        System.out.println("--- com.pluralsight.Topping ---");
         System.out.println(new Topping("carne asada", "meat",false).getPrice("single"));
         System.out.println(new Topping("carnitas","meat",true).getPrice("burrito"));
         System.out.println(new Topping("cheddar", "cheese",false).getPrice("3-taco"));
@@ -43,7 +45,7 @@ public class Program {
         System.out.println(new Topping("lettuce","regular",false).getPrice("burrito"));
     }
     public static void testTaco(){
-        System.out.println("--- Taco ---");
+        System.out.println("--- com.pluralsight.Taco ---");
 
         Taco burrito = new Taco("burrito", "flour");
         burrito.addTopping(new Topping("carnitas","meat", false));
@@ -64,10 +66,10 @@ public class Program {
 
 
         OrderItem item = burrito;
-        System.out.println("As OrderItem: " + item.getPrice());
+        System.out.println("As com.pluralsight.OrderItem: " + item.getPrice());
     }
     public static void testOrder(){
-        System.out.println("--- Order ---");
+        System.out.println("--- com.pluralsight.Order ---");
 
         Order emptyOrder = new Order();
         System.out.println("Empty order" + emptyOrder.isValidOrder());
@@ -80,9 +82,9 @@ public class Program {
         order.addItem(new Drink("medium", "horchata"));
         order.addItem(new ChipsAndSalsa("salsa roja"));
 
-        System.out.println("Order valid" + order.isValidOrder());
+        System.out.println("com.pluralsight.Order valid" + order.isValidOrder());
         System.out.println(order.getOrderDetails());
-        System.out.println("Order date:" + order.getOrderDate());
+        System.out.println("com.pluralsight.Order date:" + order.getOrderDate());
     }
     public static void testReceipt() {
         System.out.println("--- Receipt ---");

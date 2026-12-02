@@ -1,7 +1,7 @@
-Taco - burrito, flour - $11.50
+com.pluralsight.Taco - burrito, flour - $11.50
    Toppings: al pastor
    Sauces: 
    Sides: 
 
-Drink (large horchata) - $3.00
+com.pluralsight.Drink (large horchata) - $3.00
 TOTAL: $14.50

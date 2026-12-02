@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 import java.util.ArrayList;
 
 public class Taco extends OrderItem{
@@ -10,7 +12,7 @@ public class Taco extends OrderItem{
     private boolean coveredInSalsaAndQueso;
 
     public Taco(String size, String shellType){
-        super("Taco");
+        super("com.pluralsight.Taco");
         this.size = size;
         this.shellType = shellType;
         this.toppings = new ArrayList<>();
@@ -55,7 +57,7 @@ public class Taco extends OrderItem{
     public String getSummary(){
         String price = String.format("%.2f", getPrice());
 
-        String titleLine = "Taco - " + size + ", " + shellType + " - $" + price; String toppingLine = "   Toppings: " + getToppingNames();
+        String titleLine = "com.pluralsight.Taco - " + size + ", " + shellType + " - $" + price; String toppingLine = "   Toppings: " + getToppingNames();
         String sauceLine   = "   Sauces: " + String.join(", ", sauces);
         String sideLine    = "   Sides: " + String.join(", ", sides);
 

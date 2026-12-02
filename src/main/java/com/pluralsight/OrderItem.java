@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 public abstract class OrderItem {
 
     protected String name;

@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 public class UserInterface {
     private Order currentOrder;
     private ReceiptFileManager receiptManager = new ReceiptFileManager();
@@ -20,7 +22,7 @@ public class UserInterface {
         while (true) {
             System.out.println();
             System.out.println("===== TACOS DEL BARRIO =====");
-            System.out.println("1) New Order");
+            System.out.println("1) New com.pluralsight.Order");
             System.out.println("0) Exit");
             int choice = Console.promptForInt("Enter your choice: ");
 
@@ -53,11 +55,11 @@ public class UserInterface {
             }
 
             System.out.println();
-            System.out.println("1) Add Taco");
-            System.out.println("2) Add Drink");
+            System.out.println("1) Add com.pluralsight.Taco");
+            System.out.println("2) Add com.pluralsight.Drink");
             System.out.println("3) Add Chips & Salsa");
             System.out.println("4) Checkout");
-            System.out.println("0) Cancel Order");
+            System.out.println("0) Cancel com.pluralsight.Order");
             int choice = Console.promptForInt("Enter your choice: ");
 
             if (choice == 1) {
@@ -74,7 +76,7 @@ public class UserInterface {
                 System.out.println("Your order is empty. Add a taco, drink, or chips first.");
             } else if (choice == 0) {
                 currentOrder = null;
-                System.out.println("Order canceled.");
+                System.out.println("com.pluralsight.Order canceled.");
                 return;       // back to the home screen
             } else {
                 System.out.println("Invalid choice, try again.");
@@ -82,9 +84,7 @@ public class UserInterface {
         }
     }
 
-    /**
-     * process of selecting taco, size meat, cheese and sides
-     */
+
     private void processAddTaco() {
         String shell = chooseOption("Select your shell:", shells);
         String size = chooseOption("Select taco size:", sizes);
@@ -116,7 +116,7 @@ public class UserInterface {
         taco.setCoveredInSalsaAndQueso(covered);
 
         currentOrder.addItem(taco);
-        System.out.println("Taco added!");
+        System.out.println("com.pluralsight.Taco added!");
     }
 
     private void addToppings(Taco taco, String category, String[] options) {
@@ -138,7 +138,7 @@ public class UserInterface {
         String size = chooseOption("Select drink size:", drinkSizes);
         String flavor = chooseOption("Select drink flavor:", drinkFlavors);
         currentOrder.addItem(new Drink(size, flavor));
-        System.out.println("Drink added!");
+        System.out.println("com.pluralsight.Drink added!");
     }
 
     private void processAddChipsAndSalsa() {
@@ -163,7 +163,7 @@ public class UserInterface {
                 currentOrder = null;
                 return;
             } else if (choice == 0) {
-                System.out.println("Order canceled.");
+                System.out.println("com.pluralsight.Order canceled.");
                 currentOrder = null;
                 return;
             }

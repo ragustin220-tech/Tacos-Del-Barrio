@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
