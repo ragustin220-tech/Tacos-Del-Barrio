@@ -6,7 +6,7 @@ public class Drink extends OrderItem {
     private String flavor;
 
     public Drink(String size, String flavor){
-        super("com.pluralsight.Drink");
+        super("Drink");
         this.size = size;
         this.flavor = flavor;
     }
