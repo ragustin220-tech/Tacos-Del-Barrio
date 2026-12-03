@@ -16,14 +16,14 @@ added and also choose to cancel the order and start from the home screen.
 - cancel the order
 **Add Taco**: walks through each choice step by step:
 - shell: corn, flour, hard shell or bowl
-- size: single taco, 3-taco plate or burrito
+- size: single taco, 3-taco plate, or burrito
 - meats and cheeses (premium, priced by size), with extras
-- regular toppings, sauces and sides (included in the price)
+- regular toppings, sauces, and sides (included in the price)
 - covered in salsa and queso, yes or no
-**Add Drink**: choose a size (small, medium, large) and a flavor.
-**Add Chips & Salsa**: choose a salsa type.
-**Checkout**: displays every item with its toppings and the order total, then lets you confirm or cancel.
-**Receipts**: each confirmed order is saved to the receipts folder in its own file, named by the date and time of the
+- **Add Drink**: choose a size (small, medium, large) and a flavor.
+- **Add Chips & Salsa**: choose a salsa type.
+- **Checkout**: displays every item with its toppings and the order total, then lets you confirm or cancel.
+- **Receipts**: each confirmed order is saved to the receipts folder in its own file, named by the date and time of the
    order (for example 20261202-142530.txt).
-**Order rule**: an order can't be checked out empty. An order with no tacos must include a drink or chips & salsa.
-**Input checking**: typing letters or an invalid number at a menu asks again instead of crashing.
+- **Order rule**: an order can't be checked out empty. An order with no tacos must include a drink or chips & salsa.
+- **Input checking**: typing letters or an invalid number at a menu prompts again instead of crashing.
