@@ -1,3 +1,5 @@
+**Tacos Del Barrio**
+
 In this Java project, we go through a pos system where customers can build their own tacos, bowls, and burritos.
 We are also adding drink size and drink flavor. Also adding options such as chips and salsa, and if they choose 
 burrito, they have options to drench it with salsa and cheese. While going through the program, they can see what they 
