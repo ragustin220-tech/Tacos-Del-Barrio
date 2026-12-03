@@ -29,3 +29,12 @@ added and also choose to cancel the order and start from the home screen.
    order (for example 20261202-142530.txt).
 - **Order rule**: an order can't be checked out empty. An order with no tacos must include a drink or chips & salsa.
 - **Input checking**: typing letters or an invalid number at a menu prompts again instead of crashing.
+
+**Screenshots**
+
+**Home screen**
+<img width="1917" height="1119" alt="Screenshot 2026-12-03 174513" src="https://github.com/user-attachments/assets/3d43934d-438f-4063-a824-0d23c83405b5" />
+**Adding a taco**
+<img width="1917" height="1151" alt="Screenshot 2026-12-03 174625" src="https://github.com/user-attachments/assets/4112798f-e591-4c86-8136-f32edbdba83c" />
+**Checkout**
+<img width="1905" height="1134" alt="Screenshot 2026-12-03 174822" src="https://github.com/user-attachments/assets/e98f92b2-8921-4e98-9d85-ddf9dd0c00a2" />
