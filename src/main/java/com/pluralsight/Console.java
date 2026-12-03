@@ -46,7 +46,7 @@ public class Console {
             System.out.println("Please enter y or n.");
         }
     }
-    //Throws exception handling to catch any errors with input.
+
     public static int promptForInt(String prompt){
         while (true) {
             String input = promptForString(prompt);

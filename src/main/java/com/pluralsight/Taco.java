@@ -2,8 +2,7 @@ package com.pluralsight;
 
 import java.util.ArrayList;
 
-public class Taco extends OrderItem{
-
+public class Taco extends OrderItem {
     private String size;
     private String shellType;
     private ArrayList<Topping> toppings;
@@ -11,7 +10,7 @@ public class Taco extends OrderItem{
     private ArrayList<String> sides;
     private boolean coveredInSalsaAndQueso;
 
-    public Taco(String size, String shellType){
+    public Taco(String size, String shellType) {
         super("Taco");
         this.size = size;
         this.shellType = shellType;
@@ -20,53 +19,61 @@ public class Taco extends OrderItem{
         this.sides = new ArrayList<>();
         this.coveredInSalsaAndQueso = false;
 
-        if (size.equalsIgnoreCase("Burrito")){
+        if (size.equalsIgnoreCase("burrito")) {
             addIncludedBurritoToppings();
         }
     }
 
-    public void addIncludedBurritoToppings(){
-        toppings.add(new Topping("rice","regular",false));
-        toppings.add(new Topping("Beans","regula",false));
-        toppings.add(new Topping("cheese","regular",false));
+
+    private void addIncludedBurritoToppings() {
+        toppings.add(new Topping("rice", "regular", false));
+        toppings.add(new Topping("beans", "regular", false));
+        toppings.add(new Topping("cheese", "regular", false));
     }
-    public void addTopping(Topping topping){
+
+    public void addTopping(Topping topping) {
         toppings.add(topping);
     }
-    public void addSauce(String sauce){
+    public void addSauce(String sauce) {
         sauces.add(sauce);
     }
-    public void addSide(String side){
+    public void addSide(String side) {
         sides.add(side);
     }
-    public void setCoveredInSalsaAndQueso(boolean covered){
+    public void setCoveredInSalsaAndQueso(boolean covered) {
         this.coveredInSalsaAndQueso = covered;
     }
 
-    private double getShellPrice(){
-        switch (size.toLowerCase()){
-            case "single" :
+    private double getShellPrice() {
+        switch (size.toLowerCase()) {
+            case "single":
                 return 3.50;
-            case"3-taco":
+            case "3-taco":
                 return 5.00;
             default:
                 return 8.50;
         }
     }
+
     @Override
-    public double getPrice(){
+    public double getPrice() {
+
         double total = getShellPrice();
 
-        for (Topping topping : toppings){
+
+        for (Topping topping : toppings) {
             total = total + topping.getPrice(size);
         }
+
         return total;
     }
+
     @Override
-    public String getSummary(){
+    public String getSummary() {
         String price = String.format("%.2f", getPrice());
 
-        String titleLine = "Taco - " + size + ", " + shellType + " - $" + price; String toppingLine = "   Toppings: " + getToppingNames();
+        String titleLine   = getItemType() + " - $" + price;
+        String toppingLine = "   Toppings: " + getToppingNames();
         String sauceLine   = "   Sauces: " + String.join(", ", sauces);
         String sideLine    = "   Sides: " + String.join(", ", sides);
 
@@ -79,7 +86,19 @@ public class Taco extends OrderItem{
         return summary;
     }
 
-    // Turns the toppings into text like: "carnitas, extra carnitas, cheddar"
+    private String getItemType() {
+        if (shellType.equalsIgnoreCase("bowl")) {
+            return "Bowl";
+        }
+        if (size.equalsIgnoreCase("burrito")) {
+            return "Burrito (" + shellType + ")";
+        }
+        if (size.equalsIgnoreCase("3-taco")) {
+            return "3-Taco Plate (" + shellType + ")";
+        }
+        return "Single Taco (" + shellType + ")";
+    }
+
     private String getToppingNames() {
         ArrayList<String> names = new ArrayList<>();
 

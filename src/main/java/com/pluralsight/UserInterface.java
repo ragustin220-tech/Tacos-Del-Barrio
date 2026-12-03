@@ -5,8 +5,8 @@ public class UserInterface {
     private ReceiptFileManager receiptManager = new ReceiptFileManager();
 
     // ===== Menu choices =====
-    private String[] shells = {"corn", "flour", "hard shell", "bowl"};
-    private String[] sizes = {"single", "3-taco", "burrito"};
+    private String[] shells = {"corn", "flour", "hard shell"};
+    private String[] sizes = {"single", "3-taco"};
     private String[] meats = {"carne asada", "al pastor", "carnitas", "pollo", "chorizo", "pescado"};
     private String[] cheeses = {"queso fresco", "oaxaca", "cotija", "cheddar"};
     private String[] regularToppings = {"lettuce", "cilantro", "onions", "tomatoes", "jalapenos",
@@ -41,9 +41,9 @@ public class UserInterface {
         currentOrder = new Order();
         displayOrderMenu();
     }
-    /**
-     * Display the order screen
-     */
+/**
+ * Display the order screen 
+ * */
     private void displayOrderMenu() {
         while (true) {
             System.out.println();
@@ -56,24 +56,30 @@ public class UserInterface {
 
             System.out.println();
             System.out.println("1) Add Taco");
-            System.out.println("2) Add Drink");
-            System.out.println("3) Add Chips & Salsa");
-            System.out.println("4) Checkout");
+            System.out.println("2) Add Burrito");
+            System.out.println("3) Add Bowl");
+            System.out.println("4) Add Drink");
+            System.out.println("5) Add Chips & Salsa");
+            System.out.println("6) Checkout");
             System.out.println("0) Cancel Order");
             int choice = Console.promptForInt("Enter your choice: ");
 
             if (choice == 1) {
                 processAddTaco();
             } else if (choice == 2) {
-                processAddDrink();
+                processAddBurrito();
             } else if (choice == 3) {
-                processAddChipsAndSalsa();
+                processAddBowl();
             } else if (choice == 4) {
+                processAddDrink();
+            } else if (choice == 5) {
+                processAddChipsAndSalsa();
+            } else if (choice == 6) {
                 if (currentOrder.isValidOrder()) {
                     processCheckout();
                     return;   // back to the home screen
                 }
-                System.out.println("Your order is empty. Add a taco, drink, or chips first.");
+                System.out.println("Your order is empty. Add something first.");
             } else if (choice == 0) {
                 currentOrder = null;
                 System.out.println("Order canceled.");
@@ -84,16 +90,33 @@ public class UserInterface {
         }
     }
 
-
     private void processAddTaco() {
         String shell = chooseOption("Select your shell:", shells);
         String size = chooseOption("Select taco size:", sizes);
         Taco taco = new Taco(size, shell);
 
+        customizeAndAdd(taco, "Taco");
+    }
+
+    private void processAddBurrito() {
+        Taco burrito = new Taco("burrito", "flour");
+        System.out.println("Your burrito comes in a flour tortilla with rice, beans, and cheese!");
+
+        customizeAndAdd(burrito, "Burrito");
+    }
+
+    private void processAddBowl() {
+        Taco bowl = new Taco("burrito", "bowl");
+        System.out.println("Your bowl comes with rice, beans, and cheese!");
+
+        customizeAndAdd(bowl, "Bowl");
+    }
+
+
+    private void customizeAndAdd(Taco taco, String itemName) {
         addToppings(taco, "meat", meats);
         addToppings(taco, "cheese", cheeses);
         addToppings(taco, "regular", regularToppings);
-
 
         while (true) {
             String sauce = chooseOptionOrDone("Select sauces:", sauces);
@@ -102,7 +125,6 @@ public class UserInterface {
             }
             taco.addSauce(sauce);
         }
-
 
         while (true) {
             String side = chooseOptionOrDone("Select sides:", sides);
@@ -116,7 +138,7 @@ public class UserInterface {
         taco.setCoveredInSalsaAndQueso(covered);
 
         currentOrder.addItem(taco);
-        System.out.println("Taco added!");
+        System.out.println(itemName + " added!");
     }
 
     private void addToppings(Taco taco, String category, String[] options) {
