@@ -38,3 +38,7 @@ added and also choose to cancel the order and start from the home screen.
 <img width="1917" height="1151" alt="Screenshot 2026-12-03 174625" src="https://github.com/user-attachments/assets/4112798f-e591-4c86-8136-f32edbdba83c" />
 **Checkout**
 <img width="1905" height="1134" alt="Screenshot 2026-12-03 174822" src="https://github.com/user-attachments/assets/e98f92b2-8921-4e98-9d85-ddf9dd0c00a2" />
+
+
+**UML Diagram**
+https://app.diagrams.net/#G1I4PVgxU5brTTt2FJhnxqON5N8AXWksta#%7B%22pageId%22%3A%22cgFy1q322xtjLTp--pFl%22%7D
